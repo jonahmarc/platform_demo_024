@@ -1,0 +1,125 @@
+/*
+ * Platform Demo - Custom Styles
+ * ========================================
+ * Design Decision: Minimal custom CSS is used since Bootstrap 5
+ * provides most of the necessary styling. These styles add
+ * polish and consistency to the application.
+ */
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px; /* Footer height */
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    transition: color 0.2s ease-in-out;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Dashboard cards - prevent hover effect on stat cards */
+    .card.bg-primary:hover,
+    .card.bg-success:hover,
+    .card.bg-info:hover,
+    .card.bg-warning:hover {
+        transform: none;
+    }
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.table > :not(caption) > * > * {
+    padding: 1rem 0.75rem;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+}
+
+/* ========================================
+   Badges
+   ======================================== */
+
+.badge {
+    font-weight: 500;
+}
+
+.font-monospace {
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+    .display-5 {
+        font-size: 1.75rem;
+    }
+
+    .card-body h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-dark-50 {
+    color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Animation for status icons */
+.bi-check-circle-fill {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

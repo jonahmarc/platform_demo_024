@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PlatformDemo.Data/PlatformDemo.Data.csproj" />
+  <Project Path="PlatformDemo.Web/PlatformDemo.Web.csproj" />
+</Solution>

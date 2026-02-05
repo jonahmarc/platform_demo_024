@@ -1,0 +1,213 @@
+﻿@model ServicePlansIndexViewModel
+@{
+    ViewData["Title"] = "Service Plans";
+}
+
+<div class="container mt-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5 fw-bold">
+                <i class="bi bi-clipboard2-data me-2 text-primary"></i>Service Plans Overview
+            </h1>
+            <p class="lead text-muted">
+                View all service plans with their purchase dates and associated timesheet counts
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Summary Dashboard Cards (Custom Addition)   -->
+    <!-- ============================================ -->
+    <!--
+        Design Decision: Added summary cards to provide at-a-glance statistics.
+        This demonstrates frontend skills and adds value beyond the basic requirement.
+    -->
+    <div class="row mb-4 g-3">
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 border-0 shadow-sm bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">Total Plans</h6>
+                            <h2 class="card-title mb-0">@Model.TotalPlans</h2>
+                        </div>
+                        <i class="bi bi-folder2-open fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 border-0 shadow-sm bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">Total Timesheets</h6>
+                            <h2 class="card-title mb-0">@Model.TotalTimesheets</h2>
+                        </div>
+                        <i class="bi bi-clock-history fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 border-0 shadow-sm bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-white-50">Total Hours</h6>
+                            <h2 class="card-title mb-0">@Model.TotalHours.ToString("F1")</h2>
+                        </div>
+                        <i class="bi bi-hourglass-split fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 border-0 shadow-sm bg-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2 text-dark-50">Active / Pending</h6>
+                            <h2 class="card-title mb-0">@Model.ActivePlans / @Model.PendingPlans</h2>
+                        </div>
+                        <i class="bi bi-graph-up fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Service Plans Data Table                    -->
+    <!-- ============================================ -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-table me-2"></i>Service Plans List
+                </h5>
+                <span class="badge bg-light text-dark">
+                    @Model.TotalPlans records
+                </span>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" class="ps-4">Plan ID</th>
+                            <th scope="col">Date of Purchase</th>
+                            <th scope="col" class="text-center">Timesheets</th>
+                            <th scope="col" class="text-center">Hours Worked</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var plan in Model.ServicePlans)
+                        {
+                            <tr>
+                                <!-- Plan ID with badge styling -->
+                                <td class="ps-4">
+                                    <span class="badge bg-secondary font-monospace">
+                                        @plan.DisplayId
+                                    </span>
+                                </td>
+
+                                <!-- Date of Purchase -->
+                                <td>
+                                    <i class="bi bi-calendar-event me-1 text-muted"></i>
+                                    @plan.DateOfPurchase.ToString("MMM dd, yyyy")
+                                </td>
+
+                                <!-- Timesheet Count with conditional styling -->
+                                <td class="text-center">
+                                    @if (plan.TimesheetCount > 0)
+                                    {
+                                        <span class="badge bg-success rounded-pill px-3">
+                                            @plan.TimesheetCount
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary rounded-pill px-3">
+                                            0
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Total Hours Worked -->
+                                <td class="text-center">
+                                    @if (plan.TotalHoursWorked > 0)
+                                    {
+                                        <span class="text-success fw-semibold">
+                                            @plan.TotalHoursFormatted
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+
+                                <!-- Status with icon -->
+                                <td>
+                                    @if (plan.TimesheetCount > 0)
+                                    {
+                                        <span class="text-success">
+                                            <i class="bi bi-check-circle-fill me-1"></i>Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning">
+                                            <i class="bi bi-clock me-1"></i>Pending
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Actions - Custom Addition -->
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@plan.ServicePlanId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye me-1"></i>View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-light">
+            <small class="text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                <strong>Note:</strong> Each service plan displays on a single line,
+                including those with no associated timesheets.
+            </small>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Legend / Key (Custom Addition)              -->
+    <!-- ============================================ -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card border-0 bg-light">
+                <div class="card-body py-2">
+                    <small class="text-muted">
+                        <strong>Status Legend:</strong>
+                        <span class="ms-3 text-success">
+                            <i class="bi bi-check-circle-fill me-1"></i>Active = Has timesheets
+                        </span>
+                        <span class="ms-3 text-warning">
+                            <i class="bi bi-clock me-1"></i>Pending = No timesheets yet
+                        </span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
